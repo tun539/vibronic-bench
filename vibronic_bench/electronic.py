@@ -61,4 +61,3 @@ def energies(distance):
     matrix = np.array([[diagonal[0], coupling], [coupling, diagonal[1]]])
     nuclear = 1 / centers[1]
     return float(diagonal[0] + nuclear), float(np.linalg.eigvalsh(matrix)[0] + nuclear)
-

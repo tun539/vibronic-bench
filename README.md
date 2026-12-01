@@ -48,7 +48,7 @@ python -m pip install ".[reference]"
 python scripts/verify_reference.py
 ```
 
-ASE constructs four molecular geometries. PySCF computes RHF and FCI. The audit fails if either energy differs by more than 2 × 10⁻⁷ Eh. The vibronic lab separately reports population convergence and norm conservation. [Scientific validation workflow](../../actions/workflows/validate.yml)
+ASE constructs four molecular geometries. PySCF computes RHF and FCI. On the four geometries, the largest observed difference across RHF and FCI was 3.27 × 10⁻¹⁰ Eh. The audit fails above 2 × 10⁻⁷ Eh. [Independent run log](https://github.com/tun539/vibronic-bench/actions/runs/46679554223/job/142756795951). The vibronic lab separately reports population convergence and norm conservation. [Scientific validation workflow](https://github.com/tun539/vibronic-bench/actions/workflows/validate.yml)
 
 ## For research and R&D teams
 
@@ -63,4 +63,3 @@ Use the scan comparison to triage a proposed label budget before commissioning a
 | `tests/`, `scripts/verify_reference.py` | Regression, leakage, physics and cross-engine checks |
 
 [Roadmap and GSoC-sized contributions](CONTRIBUTING.md) · [Cite this software](CITATION.cff) · [MIT license](LICENSE)
-

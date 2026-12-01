@@ -45,7 +45,7 @@ class LearningTests(unittest.TestCase):
         run = benchmark(*self.rows.T)["runs"][-1]
         self.assertLess(run["mae_mev"], 0.5)
         self.assertGreaterEqual(run["max_error_mev"], run["mae_mev"])
-        self.assertGreater(run["rhf_mae_mev"], run["mae_mev"])
+        self.assertGreater(run["baseline_mae_mev"], run["mae_mev"])
 
     def test_invalid_budget_and_unsorted_grid(self):
         with self.assertRaises(ValueError):
@@ -69,4 +69,3 @@ class DynamicsTests(unittest.TestCase):
         np.testing.assert_allclose(norm, 1, atol=1e-12, rtol=0)
         np.testing.assert_allclose(pop, refined, atol=5e-6, rtol=0)
         np.testing.assert_allclose(pop, reverse, atol=1e-12, rtol=0)
-

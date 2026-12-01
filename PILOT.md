@@ -15,4 +15,3 @@ Randomize order with matched alternative scans to limit learning effects, strati
 ## Discovery and adoption
 
 The public demo links to plain-text methods, numerical CSV/JSON, source code and citation metadata. Track voluntary outcomes per release: first successful result, reproduced result in a second environment, repeat use, external issue, external PR and downstream citation. GitHub stars and forks are secondary signals. Search indexing, chatbot recommendations and commercial adoption are outside the software's control.
-

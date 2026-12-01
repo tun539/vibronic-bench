@@ -58,9 +58,12 @@ def make_report(rows, budgets, system, method, raw):
     for coupling in (0.0, 0.02, 0.05, 0.08):
         times, population, norm = propagate(coupling)
         _, refined, _ = propagate(coupling, cutoff=20, times=times)
-        traces.append(dict(coupling_ev=coupling, population=population.tolist(),
-                           norm_drift=float(np.max(abs(norm-1))),
-                           cutoff_difference=float(np.max(abs(refined-population)))))
+        traces.append({
+            "coupling_ev": coupling,
+            "population": population.tolist(),
+            "norm_drift": float(np.max(abs(norm - 1))),
+            "cutoff_difference": float(np.max(abs(refined - population))),
+        })
     return {
         "schema_version": 1, "system": system, "method": method,
         "software": {"vibronic_bench": __version__, "python": platform.python_version(),
@@ -112,4 +115,3 @@ def main(argv=None):
     print(f"Open {args.out / 'index.html'} in a browser.")
     for run in report["learning"]["runs"]:
         print(f"{run['labels']:>3} labels | test MAE {run['mae_mev']:.3f} meV")
-

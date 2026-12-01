@@ -18,4 +18,3 @@ This independent project supplies public work samples. A GSoC proposal should ad
 | R&D pilot | Evaluate equal-cost acquisition using a partner's representative scan | Prespecified error target, timed calculations and signed-off interpretation |
 
 Suggested sequence for an application: reproduce the public benchmark, submit one upstream bug report or test with minimal reproduction, discuss a scoped deliverable with maintainers, and include measured results and merged contributions in the application. Do not imply a formal mentoring affiliation.
-

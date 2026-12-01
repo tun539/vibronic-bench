@@ -27,4 +27,3 @@ def propagate(coupling, cutoff=12, times=None):
     state = vectors @ (vectors[cutoff, :, None] * phase)
     probability = abs(state) ** 2
     return times, probability[cutoff:].sum(axis=0), probability.sum(axis=0)
-

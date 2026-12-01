@@ -38,21 +38,28 @@ def benchmark(r, baseline, reference, budgets=(4, 8, 12)):
         if n in budgets:
             delta = reference[idx] - baseline[idx]
             prediction = baseline + delta.mean() + cross @ cho_solve(factor, delta - delta.mean())
-            linear = baseline + np.interp(r, r[idx[np.argsort(r[idx])]], delta[np.argsort(r[idx])])
-            uniform = pool[np.linspace(0, len(pool)-1, n).round().astype(int)]
-            udelta = reference[uniform] - baseline[uniform]
-            uf = cho_factor(gram[np.ix_(uniform, uniform)] + RIDGE * np.eye(n))
-            uniform_prediction = baseline + udelta.mean() + gram[:, uniform] @ cho_solve(uf, udelta-udelta.mean())
+            ordered = np.argsort(r[idx])
+            linear = baseline + np.interp(r, r[idx[ordered]], delta[ordered])
+            uniform = pool[np.linspace(0, len(pool) - 1, n).round().astype(int)]
+            uniform_delta = reference[uniform] - baseline[uniform]
+            uniform_factor = cho_factor(gram[np.ix_(uniform, uniform)] + RIDGE * np.eye(n))
+            weights = cho_solve(uniform_factor, uniform_delta - uniform_delta.mean())
+            uniform_prediction = baseline + uniform_delta.mean() + gram[:, uniform] @ weights
 
             def mae(values):
                 return float(np.abs(values[test] - reference[test]).mean() * MEV_PER_HARTREE)
 
-            runs.append(dict(labels=n, selected=selected.copy(), prediction_eh=prediction.tolist(),
-                             mae_mev=mae(prediction), linear_mae_mev=mae(linear),
-                             uniform_mae_mev=mae(uniform_prediction), rhf_mae_mev=mae(baseline),
-                             max_error_mev=float(np.max(abs(prediction[test]-reference[test])) * MEV_PER_HARTREE)))
+            runs.append({
+                "labels": n,
+                "selected": selected.copy(),
+                "prediction_eh": prediction.tolist(),
+                "mae_mev": mae(prediction),
+                "linear_mae_mev": mae(linear),
+                "uniform_mae_mev": mae(uniform_prediction),
+                "baseline_mae_mev": mae(baseline),
+                "max_error_mev": float(np.max(abs(prediction[test] - reference[test])) * MEV_PER_HARTREE),
+            })
         if n < max(budgets):
             remaining = np.setdiff1d(pool, idx)
             selected.append(int(remaining[np.argmax(variance[remaining])]))
     return {"test_indices": test.tolist(), "pool_indices": pool.tolist(), "runs": runs}
-

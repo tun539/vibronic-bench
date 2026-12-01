@@ -30,4 +30,3 @@ Four coupling values from 0 to 0.08 eV are available. The report records maximum
 | [University of Sydney via Phys.org (2025)](https://phys.org/news/2025-05-quantum-simulation-captures-driven-chemical.html) and [Navickas et al., JACS](https://doi.org/10.1021/jacs.5c03336) | Show electronic populations over time and make the bosonic cutoff test visible. | The original work used trapped-ion hardware for molecular dynamics. Our pedagogical Hamiltonian has generic parameters. |
 
 The scan and time traces were generated from the equations in this repository. No experimental observations or training sets from these sources were imported.
-

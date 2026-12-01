@@ -34,4 +34,3 @@ class ReportTests(unittest.TestCase):
     def test_custom_provenance_required(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             main(["--scan", "sample.csv"])
-

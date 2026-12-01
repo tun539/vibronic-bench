@@ -32,4 +32,3 @@ vibronic_bench = ["template.html"]
 
 [tool.ruff]
 line-length = 100
-
