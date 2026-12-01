@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the software version and the input SHA-256 when sharing a result."
+title: Vibronic Bench
+type: software
+authors:
+  - family-names: Ngo
+    given-names: Minh Tuan
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/tun539/vibronic-bench
+keywords:
+  - computational chemistry
+  - vibronic dynamics
+  - delta learning
+  - full configuration interaction
+
